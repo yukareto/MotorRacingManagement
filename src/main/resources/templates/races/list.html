@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html lang="ja" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>レース日程</title>
+    <link rel="stylesheet" th:href="@{/css/style.css}">
+</head>
+<body>
+    <h1>レース日程</h1>
+    <p><a th:href="@{/races/new}">＋ 日程を登録する</a></p>
+
+    <p th:if="${races.isEmpty()}">まだ日程が登録されていません。</p>
+
+    <table th:unless="${races.isEmpty()}">
+        <thead>
+            <tr>
+                <th>開催期間</th>
+                <th>カテゴリー</th>
+                <th>シーズン</th>
+                <th>大会名</th>
+                <th>開催地</th>
+            </tr>
+        </thead>
+        <tbody>
+            <tr th:each="race : ${races}">
+                <td th:text="|${race.startDate} 〜 ${race.endDate}|"></td>
+                <td th:text="${race.category.label}"></td>
+                <td th:text="${race.season}"></td>
+                <td th:text="${race.name}"></td>
+                <td th:text="${race.venue}"></td>
+            </tr>
+        </tbody>
+    </table>
+</body>
+</html>
